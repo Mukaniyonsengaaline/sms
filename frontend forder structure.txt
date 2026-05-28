@@ -1,0 +1,22 @@
+frontend/
+│
+├── src/
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Footer.jsx
+│   │
+│   ├── pages/
+│   │   ├── Register.jsx
+│   │   ├── Login.jsx
+│   │   ├── SparePart.jsx
+│   │   ├── StockIn.jsx
+│   │   ├── StockOut.jsx
+│   │
+│   ├── utils/
+│   │   ├── auth.js   # Handles session & authentication
+│   │
+│   ├── App.jsx
+│   ├── index.js
+│
+├── package.json
+└── README.md

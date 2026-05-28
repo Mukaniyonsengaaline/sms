@@ -1,0 +1,38 @@
+CREATE DATABASE sms_db;
+USE sms_db;
+
+-- Table for spare parts
+CREATE TABLE SparePart (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    category VARCHAR(100) NOT NULL,
+    quantity INT NOT NULL,
+    unit_price DECIMAL(10,2) NOT NULL,
+    total_price DECIMAL(10,2) NOT NULL
+);
+
+-- Table for incoming stock
+CREATE TABLE StockIn (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    stockin_quantity INT NOT NULL,
+    stockin_date DATE NOT NULL,
+    sparepart_id INT NOT NULL,
+    FOREIGN KEY (sparepart_id) REFERENCES SparePart(id) ON DELETE CASCADE
+);
+
+-- Table for outgoing stock
+CREATE TABLE StockOut (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    stockout_quantity INT NOT NULL,
+    stockout_date DATE NOT NULL,
+    sparepart_id INT NOT NULL,
+    stockout_unit_price DECIMAL(10,2) NOT NULL,
+    stock_total_price DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (sparepart_id) REFERENCES SparePart(id) ON DELETE CASCADE
+);
+--Table of users
+CREATE TABLE users (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL
+);

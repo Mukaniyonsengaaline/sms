@@ -1,0 +1,8 @@
+.nav-link {
+  transition: 0.3s ease-in-out;
+}
+
+.nav-link:hover {
+  color: #ffd700 !important; /* Changes text color on hover */
+  font-weight: bold; /* Makes text bold on hover */
+}
